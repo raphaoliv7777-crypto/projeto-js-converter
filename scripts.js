@@ -5,6 +5,8 @@ const GBP = 8;
 const amount = document.getElementById("amount");
 const currency = document.getElementById("currency");
 const form = document.querySelector("form");
+const footer = document.querySelector("main footer");
+
 amount.addEventListener("input", () => {
   const hasCharactersRegex = /\D+/g;
   amount.value = amount.value.replace(hasCharactersRegex, "");
@@ -29,4 +31,11 @@ form.onsubmit = (e) => {
 
 function convertCurrency(amount, price, symbol) {
   console.log(amount, price, symbol);
+  try {
+    footer.classList.add("show-result");
+  } catch (error) {
+    footer.classList.remove("show-result");
+    console.log(error);
+    alert("um erro aconteceu");
+  }
 }
